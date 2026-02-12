@@ -1,0 +1,293 @@
+Perfecto. Te dejo la **lista final consolidada** nivel **Solutions Architect + Backend Senior real**, completa, estructurada y lista para usar como roadmap técnico serio.
+
+---
+
+# 🧠 1️⃣ Bases de Datos SQL (Nivel Producción)
+
+## 🔹 Modelado y Diseño
+
+* Normalización (1FN–3FN) y desnormalización estratégica
+* DDD (Aggregates, bounded contexts)
+* Diseño para alta concurrencia
+* Multi-tenant (schema vs discriminator)
+* Tablas transaccionales vs analíticas
+* Auditoría y versionado
+* Soft delete vs hard delete
+* Idempotencia en writes
+
+## 🔹 Performance & Internals
+
+* B-Tree vs Hash
+* Índices compuestos (orden importa)
+* Covering indexes
+* Partial indexes
+* `EXPLAIN ANALYZE`
+* Query plan analysis
+* Cost-based optimizer
+* Locks (row/table)
+* Isolation levels
+* Deadlocks
+* Connection pooling
+* Replication (read replicas)
+* Partitioning vs Sharding
+* Vacuum / mantenimiento
+
+## 🔹 Transacciones
+
+* ACID profundo
+* Savepoints
+* Optimistic vs pessimistic locking
+* Write skew
+* Phantom reads
+
+## 🔹 Queries avanzadas
+
+* JOIN complejos
+* Window functions
+* CTE
+* Keyset pagination
+* Upserts
+* Agregaciones pesadas
+
+---
+
+# 🌎 2️⃣ NoSQL (Nivel Arquitectura)
+
+## 🔹 Fundamentos Teóricos
+
+* CAP Theorem
+* BASE vs ACID
+* Eventual consistency
+* Strong vs eventual reads
+* Consistency models (monotonic, read-your-writes)
+
+## 🔹 Modelado
+
+* Diseño orientado a queries
+* Denormalización intencional
+* Single table design en **Amazon DynamoDB**
+* Partition key strategy
+* Hot partitions
+* TTL
+* GSI / LSI
+
+## 🔹 Documento
+
+* Documento embebido vs referencia
+* Aggregation pipeline
+* Write concern / Read concern
+* Sharding
+* Replica sets
+
+## 🔹 Cuándo usar NoSQL
+
+* Alta escala horizontal
+* Latencia ultra baja
+* Catálogos
+* Sesiones
+* Event sourcing
+* Time-series
+
+---
+
+# ⚡ 3️⃣ Cache Layer (Nivel crítico)
+
+## 🔹 Estrategias
+
+* Cache-aside
+* Write-through
+* Write-behind
+* Read-through
+* TTL inteligente
+* Versionado de keys
+
+## 🔹 Problemas reales
+
+* Cache stampede
+* Cache penetration
+* Thundering herd
+* Split-brain
+* Consistency gap
+
+## 🔹 Diseño
+
+* Qué NO cachear
+* Cache per-user vs global
+* Invalidación activa
+* Idempotencia
+
+## 🔹 Tecnología
+
+* **Redis**
+
+  * Pub/Sub
+  * Sorted sets
+  * Distributed locks
+  * Expirations
+* HTTP cache
+* CDN
+* ETag / Cache-Control
+
+---
+
+# 🔄 4️⃣ Event-Driven Architecture (EDA Completo)
+
+## 🔹 Fundamentos
+
+* Event vs Command
+* At-least-once delivery
+* Exactly-once (limitaciones reales)
+* Idempotent consumers
+* Ordering guarantees
+* Event versioning
+* Schema evolution
+
+## 🔹 Patrones Clave
+
+* Outbox pattern
+* Inbox pattern
+* Saga pattern
+* CQRS
+* Event sourcing
+* Choreography vs Orchestration
+* Domain events
+* Aggregates (DDD)
+* Event replay
+
+## 🔹 Infraestructura
+
+* Queue vs Topic
+* DLQ
+* Retry with backoff
+* Backpressure
+* Consumer groups
+
+## 🔹 Tecnologías
+
+* **Apache Kafka**
+* **Amazon SQS**
+* **Amazon SNS**
+
+---
+
+# 📊 5️⃣ Observabilidad (Nivel Arquitecto)
+
+## 🔹 Logs
+
+* Structured logging
+* Correlation ID
+* Trace ID propagation
+
+## 🔹 Métricas
+
+* RED (Rate, Errors, Duration)
+* USE (Utilization, Saturation, Errors)
+* p95 / p99
+
+## 🔹 Tracing
+
+* Distributed tracing
+* Sampling
+* Context propagation
+
+## 🔹 Herramientas comunes
+
+* OpenTelemetry
+* Prometheus
+* Grafana
+
+---
+
+# 🧵 6️⃣ Concurrencia y Modelo de Ejecución
+
+## 🔹 Conceptos
+
+* Race conditions
+* Thread safety
+* Deadlocks
+* Starvation
+* Memory visibility
+* Atomic operations
+
+## 🔹 Estrategias
+
+* Locking fino
+* Lock-free programming
+* Actor model
+* Reactive programming
+
+## 🔹 Hilos virtuales
+
+* Virtual threads (Project Loom)
+* Blocking vs non-blocking
+* Thread-per-request model moderno
+* Impacto en escalabilidad
+
+## 🔹 Backend real
+
+* Thread pools
+* Event loop
+* Backpressure
+
+---
+
+# 🔐 7️⃣ Seguridad (Backend + Arquitectura)
+
+## 🔹 Autenticación
+
+* OAuth 2.0
+* OpenID Connect
+* JWT
+* Refresh tokens
+* Token rotation
+
+## 🔹 Autorización
+
+* RBAC
+* ABAC
+* Policy-based access
+* Scope design
+
+## 🔹 Protección
+
+* Rate limiting
+* Circuit breaker
+* WAF
+* Input validation
+* SQL injection
+* XSS
+* CSRF
+
+## 🔹 Arquitectura
+
+* Zero Trust
+* Secret management
+* KMS
+* Mutual TLS
+
+---
+
+# 🛡 8️⃣ Patrones de Resiliencia
+
+* Circuit breaker
+* Bulkhead
+* Retry con backoff exponencial
+* Timeout estratégico
+* Fallback
+* Idempotency keys
+* Graceful degradation
+* Health checks
+
+---
+
+# 📈 9️⃣ Escalabilidad & System Design
+
+* Stateless services
+* Horizontal scaling
+* Autoscaling
+* Load balancing
+* API Gateway
+* Blue/Green
+* Canary deployments
+* Multi-region
+* Consistency vs Latency tradeoff
